@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gaming Reward Center</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #18b94b, #075b32);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.page {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    color: white;
+    -webkit-text-stroke: 2px black;
+    text-shadow: 3px 3px 0 black;
+    margin-bottom: 8px;
+}
+
+.creator {
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: .9;
+}
+
+.card {
+    background: rgba(0,0,0,.82);
+    border: 3px solid white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+button {
+    border: 3px solid black;
+    border-radius: 12px;
+    padding: 14px 22px;
+    margin: 7px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: white;
+    color: black;
+    box-shadow: 0 4px 0 black;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 black;
+}
+
+.game {
+    width: 45%;
+}
+
+.fortnite {
+    background: #7c3aed;
+    color: white;
+}
+
+.minecraft {
+    background: #22c55e;
+}
+
+.roblox {
+    background: white;
+}
+
+.brawl {
+    background: #facc15;
+}
+
+.reward-screen,
+.steps,
+.result {
+    display: none;
+}
+
+.terminal {
+    background: #050505;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: left;
+    white-space: pre-line;
+    font-family: monospace;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.reward {
+    background: #080808;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    font-family: monospace;
+}
+
+.reward:hover {
+    background: #173817;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+    background: #111;
+    color: white;
+    font-size: 17px;
+}
+
+.notice {
+    margin-top: 18px;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.small {
+    margin: 10px 0 20px;
+}
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .game {
+        width: 90%;
+    }
+
+    .terminal {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<h1>Welcome to Gaming Reward Center</h1>
+
+<div class="creator">
+    By Cristian Mulé
+</div>
+
+
+<!-- SPIELAUSWAHL -->
+
+<div class="card" id="gamePage">
+
+    <h2>🎮 Choose a Game</h2>
+
+    <button class="game fortnite"
+            onclick="openGame('Fortnite')">
+        🟣 Fortnite
+    </button>
+
+    <button class="game minecraft"
+            onclick="openGame('Minecraft')">
+        🟩 Minecraft
+    </button>
+
+    <button class="game roblox"
+            onclick="openGame('Roblox')">
+        ⬜ Roblox
+    </button>
+
+    <button class="game brawl"
+            onclick="openGame('Brawl Stars')">
+        ⭐ Brawl Stars
+    </button>
+
+</div>
+
+
+<!-- REWARD AUSWAHL -->
+
+<div class="card reward-screen" id="rewardPage">
+
+    <div class="terminal" id="terminal"></div>
+
+    <div id="rewards"></div>
+
+    <button onclick="backToGames()">← Back</button>
+
+</div>
+
+
+<!-- SCHRITT 1-3 -->
+
+<div class="card steps" id="stepsPage">
+
+    <h2>🔐 Reward Verification</h2>
+
+    <p class="small" id="selectedText"></p>
+
+    <h3>STEP 01</h3>
+
+    <p>Enter your username:</p>
+
+    <input
+        id="username"
+        type="text"
+        maxlength="30"
+        placeholder="Enter username..."
+    >
+
+    <h3>STEP 02</h3>
+
+    <p class="small" id="amountText"></p>
+
+    <h3>STEP 03</h3>
+
+    <p class="small">
+        Confirm your reward request.
+    </p>
+
+    <button onclick="startVerification()">
+        CONFIRM REWARD
+    </button>
+
+    <div class="notice">
+        Never enter passwords or verification codes.
+    </div>
+
+</div>
+
+
+<!-- ERGEBNIS -->
+
+<div class="card result" id="resultPage">
+
+    <h2>✅ Request Complete</h2>
+
+    <div class="terminal" id="resultTerminal"></div>
+
+    <h2>🎁 Your Reward Request</h2>
+
+    <p id="deliveryMessage"></p>
+
+    <br>
+
+    <button onclick="backToGames()">← Back</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+let currentGame = "";
+let currentReward = "";
+
+
+/* SPIEL ÖFFNEN */
+
+function openGame(game) {
+
+    currentGame = game;
+
+    document.getElementById("gamePage").style.display = "none";
+    document.getElementById("rewardPage").style.display = "block";
+
+    let text = "";
+
+    if (game === "Fortnite") {
+
+        text =
+`╔══════════════════════════════════╗
+║      V-BUCKS REWARD SYSTEM       ║
+╚══════════════════════════════════╝
+
+TARGET      : REWARD CENTER
+PLATFORM    : FORTNITE
+STATUS      : READY
+
+> Connecting...
+> Reward database located.
+> Verification system ready.
+
+> SELECT V-BUCKS:`;
+
+    }
+
+    if (game === "Roblox") {
+
+        text =
+`╔══════════════════════════════════╗
+║        ROBUX REWARD ACCESS       ║
+╚══════════════════════════════════╝
+
+SYSTEM      : BLACK-VOID X9
+PLATFORM    : ROBLOX
+STATUS      : READY
+
+> Connecting...
+> Reward database located.
+> Verification system ready.
+
+> SELECT ROBUX:`;
+
+    }
+
+    if (game === "Brawl Stars") {
+
+        text =
+`╔══════════════════════════════════╗
+║       BRAWL REWARD SYSTEM        ║
+╚══════════════════════════════════╝
+
+SYSTEM      : STAR-CORE X7
+PLATFORM    : BRAWL STARS
+STATUS      : READY
+
+> Connecting...
+> Reward database located.
+> Verification system ready.
+
+> SELECT REWARD:`;
+
+    }
+
+    if (game === "Minecraft") {
+
+        text =
+`╔══════════════════════════════════╗
+║      MINECRAFT REWARD SYSTEM     ║
+╚══════════════════════════════════╝
+
+SYSTEM      : CREEPER-CORE X5
+PLATFORM    : MINECRAFT
+STATUS      : READY
+
+> Connecting...
+> Reward database located.
+> Verification system ready.
+
+> SELECT REWARD:`;
+
+    }
+
+    document.getElementById("terminal").innerText = text;
+
+    createRewards();
+
+}
+
+
+/* REWARDS */
+
+function createRewards() {
+
+    let rewards = [];
+
+    if (currentGame === "Fortnite") {
+
+        rewards = [
+            "800 V-BUCKS",
+            "2,400 V-BUCKS",
+            "4,500 V-BUCKS",
+            "12,500 V-BUCKS"
+        ];
+
+    }
+
+    if (currentGame === "Roblox") {
+
+        rewards = [
+            "400 ROBUX",
+            "800 ROBUX",
+            "1,700 ROBUX",
+            "4,500 ROBUX",
+            "10,000 ROBUX"
+        ];
+
+    }
+
+    if (currentGame === "Brawl Stars") {
+
+        rewards = [
+            "100 GEMS",
+            "500 GEMS",
+            "1,000 GEMS",
+            "2,000 GEMS"
+        ];
+
+    }
+
+    if (currentGame === "Minecraft") {
+
+        rewards = [
+            "320 MINECOINS",
+            "1,720 MINECOINS",
+            "3,500 MINECOINS",
+            "8,000 MINECOINS"
+        ];
+
+    }
+
+    const container =
+        document.getElementById("rewards");
+
+    container.innerHTML = "";
+
+    rewards.forEach(function(reward) {
+
+        const item =
+            document.createElement("div");
+
+        item.className = "reward";
+
+        item.innerText =
+            "[ SELECT ] " + reward;
+
+        item.onclick = function() {
+
+            currentReward = reward;
+
+            document.getElementById("rewardPage")
+                .style.display = "none";
+
+            document.getElementById("stepsPage")
+                .style.display = "block";
+
+            document.getElementById("selectedText")
+                .innerText =
+                "Game: " + currentGame;
+
+            document.getElementById("amountText")
+                .innerText =
+                "Selected reward: " + currentReward;
+
+        };
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* VERIFIZIERUNG */
+
+function startVerification() {
+
+    const username =
+        document.getElementById("username")
+        .value.trim();
+
+    if (username === "") {
+
+        alert("Please enter your username first.");
+
+        return;
+
+    }
+
+    document.getElementById("stepsPage")
+        .style.display = "none";
+
+    document.getElementById("resultPage")
+        .style.display = "block";
+
+
+    const result =
+`[ SYSTEM ] Request received.
+
+> USERNAME: ${username}
+> GAME: ${currentGame}
+> REWARD: ${currentReward}
+
+> Initializing verification...
+> ████████████████████ 100%
+
+> Request processed.
+> Reward request recorded.
+
+[ SYSTEM ] COMPLETE`;
+
+    document.getElementById("resultTerminal")
+        .innerText = result;
+
+
+    document.getElementById("deliveryMessage")
+        .innerText =
+        "Deine Belohnung wird in ein paar Stunden, Tagen, Monaten oder Wochen ankommen.";
+
+}
+
+
+/* ZURÜCK */
+
+function backToGames() {
+
+    document.getElementById("rewardPage")
+        .style.display = "none";
+
+    document.getElementById("stepsPage")
+        .style.display = "none";
+
+    document.getElementById("resultPage")
+        .style.display = "none";
+
+    document.getElementById("gamePage")
+        .style.display = "block";
+
+    document.getElementById("username")
+        .value = "";
+
+}
+
+</script>
+
+</body>
+</html>
